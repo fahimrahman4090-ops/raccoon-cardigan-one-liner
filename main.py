@@ -1,12 +1,24 @@
-"""Entry for make.fun bounty u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260."""
-import os
+"""Adulting, defined over the sink.
 
-ENTRY = "Adulting is telling yourself 'we have food at home,' then eating cereal over the sink like a raccoon in a cardigan."
+The setup is the lie every grown-up tells in the supermarket;
+the punchline is dinner, eaten standing up, in knitwear.
+"""
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+from pathlib import Path
+
+JOKE = (
+    "Adulting is telling yourself 'we have food at home,' then eating "
+    "cereal over the sink like a raccoon in a cardigan."
+)
+
+OUT = Path("/output/entry.txt")
+
+
+def tell_joke() -> None:
+    assert 1 <= len(JOKE) <= 200 and "\n" not in JOKE
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(JOKE, encoding="utf-8")
+
 
 if __name__ == "__main__":
-    main()
+    tell_joke()
